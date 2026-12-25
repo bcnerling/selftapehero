@@ -117,16 +117,29 @@
   }
 
   .plan-price { white-space: nowrap; }
-  .button-row iframe { max-width: 100%; height: auto; aspect-ratio: 16 / 9; }
+  .service-sentence { display: block; text-wrap: balance; }
+  .service-price { font-size: 1.6rem; font-weight: 700; }
+  .button-row iframe { display: block; flex: none; width: min(640px, 100%); height: auto; aspect-ratio: 16 / 9; }
   nav a { white-space: nowrap; }
   @media (max-width: 600px) {
     .container { box-sizing: border-box; width: 100%; padding: clamp(1rem, 8vw, 2rem); }
     h1 { font-size: clamp(1.8rem, 10vw, 2.5rem); }
+    h2 { text-wrap: balance; }
+    .container > p, footer p { text-wrap: pretty; }
     .plan-price { display: block; font-size: clamp(0.875rem, 4.5vw, 1.1rem); }
     .price-divider, .nav-divider { display: none; }
     nav { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.8rem 1rem; }
     nav a { margin: 0; }
     .edit-request { box-sizing: border-box; max-width: 100%; padding-inline: clamp(0.6rem, 4vw, 1.5rem); }
+  }
+
+  @media (max-width: 360px) {
+    .container { padding-inline: 1.15rem; }
+    h2 { font-size: 1.5rem; }
+    .editing-service { padding-inline: 0.75rem; }
+    .editing-service .service-price { font-size: 1.3rem; }
+    .edit-request { font-size: 0.95rem; padding-inline: 0.65rem; }
+    .container > p:first-of-type { text-wrap: balance; }
   }
 
   .edit-request:hover { background: #e1efff; }
@@ -159,10 +172,10 @@
     <section class="editing-service" aria-labelledby="editing-service-heading">
       <h2 id="editing-service-heading">Let Us Edit Your Self-Tape</h2>
       <p><strong>You shoot it. We edit it.</strong></p>
-      <p>Upload your selected takes, slate and casting instructions.<br>SelfTapeHero will do the rest.</p>
+      <p><span class="service-sentence">Upload your selected takes, slate and casting instructions.</span><span class="service-sentence">SelfTapeHero will do the rest.</span></p>
       <p class="service-note">Please trim the beginning and end of each clip before uploading.</p>
       <p><strong>iPhone, iPad, Mac or Android. No app or subscription required.</strong></p>
-      <p style="font-size:1.6rem; font-weight:700;">$20 CAD per audition</p>
+      <p class="service-price">$20 CAD per audition</p>
       <a class="edit-request" href="https://forms.gle/SuaP3dU8ZRvo8ZFF7" target="_blank" rel="noopener noreferrer">Request a Self-Tape Edit</a>
       <p class="service-note">Turnaround confirmed by email. Your footage remains confidential.</p>
     </section>
