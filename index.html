@@ -116,6 +116,19 @@
     margin: 0.75rem 0 0.25rem;
   }
 
+  .plan-price { white-space: nowrap; }
+  .button-row iframe { max-width: 100%; height: auto; aspect-ratio: 16 / 9; }
+  nav a { white-space: nowrap; }
+  @media (max-width: 600px) {
+    .container { box-sizing: border-box; width: 100%; padding: clamp(1rem, 8vw, 2rem); }
+    h1 { font-size: clamp(1.8rem, 10vw, 2.5rem); }
+    .plan-price { display: block; font-size: clamp(0.875rem, 4.5vw, 1.1rem); }
+    .price-divider, .nav-divider { display: none; }
+    nav { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.8rem 1rem; }
+    nav a { margin: 0; }
+    .edit-request { box-sizing: border-box; max-width: 100%; padding-inline: clamp(0.6rem, 4vw, 1.5rem); }
+  }
+
   .edit-request:hover { background: #e1efff; }
   .edit-request:focus-visible { outline: 3px solid #fff; outline-offset: 4px; }
 </style>
@@ -134,7 +147,7 @@
     <div class="price">
       <p>
         <strong>Start with a 1 Week Free Trial</strong><br>
-        Then just: $4.99 USD / month &nbsp;|&nbsp; $39.99 USD / year<br>
+        <span class="plan-price">Then just: $4.99 USD / month</span><span class="price-divider" aria-hidden="true"> &nbsp;|&nbsp; </span><span class="plan-price">$39.99 USD / year</span>
 
         <span style="font-size:1rem; font-weight:normal; display:block; margin-top: 10px;">
           Subscriptions are billed securely through the Mac App Store.  
@@ -216,9 +229,9 @@
       </a>
     </div>
     <nav aria-label="Site policies">
-      <a href="terms.html">Terms &amp; Conditions</a> |
-      <a href="refund.html">Refund Policy</a> |
-      <a href="privacy.html">Privacy Policy</a> |
+      <a href="terms.html">Terms &amp; Conditions</a><span class="nav-divider" aria-hidden="true"> | </span>
+      <a href="refund.html">Refund Policy</a><span class="nav-divider" aria-hidden="true"> | </span>
+      <a href="privacy.html">Privacy Policy</a><span class="nav-divider" aria-hidden="true"> | </span>
       <a href="support.html">Support</a>
     </nav>
 
